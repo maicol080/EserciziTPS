@@ -4,18 +4,55 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Persona Object Creator</title>
+
     <style>
-        body { font-family: sans-serif; margin: 20px; }
-        form { max-width: 300px; display: flex; flex-direction: column; gap: 10px; }
-        input { padding: 8px; }
-        button { cursor: pointer; padding: 10px; background-color: #007BFF; color: white; border: none; border-radius: 4px; }
-        button:hover { background-color: #0056b3; }
+        body {
+            font-family: sans-serif;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-color: #f5f5f5;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            width: 300px;
+        }
+
+        input {
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        button {
+            cursor: pointer;
+            padding: 10px;
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            border-radius: 4px;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
     </style>
 </head>
+
 <body>
 
     <h2>Crea un Oggetto Persona</h2>
-    
+
     <form id="personaForm">
         <input type="text" id="nome" placeholder="Nome" required>
         <input type="text" id="cognome" placeholder="Cognome" required>
@@ -24,37 +61,29 @@
     </form>
 
     <script>
-        // Intercettiamo l'invio del form
         document.getElementById('personaForm').addEventListener('submit', function(event) {
-            // Evitiamo che la pagina si ricarichi
             event.preventDefault();
 
-            // 1. Recupero dei dati dai campi input
             const nomeValue = document.getElementById('nome').value;
             const cognomeValue = document.getElementById('cognome').value;
             const etaValue = document.getElementById('eta').value;
 
-            // 2. Creazione dell'oggetto persona
             const persona = {
                 nome: nomeValue,
                 cognome: cognomeValue,
-                eta: Number(etaValue) // Assicuriamoci che l'età sia un numero
+                eta: Number(etaValue)
             };
 
-            // 3. Stampa dell'oggetto e del suo contenuto
             console.log("--- Nuovo Oggetto Creato ---");
-            console.log(persona); 
-            
-            // Log specifico delle proprietà
+            console.log(persona);
+
             console.log("Dettagli:");
             console.log("Nome:", persona.nome);
             console.log("Cognome:", persona.cognome);
             console.log("Età:", persona.eta);
 
-            // Opzionale: alert per feedback visivo immediato
-            alert("Oggetto creato con successo! Controlla la console del browser.");
-            
-            // Reset del form
+            alert("Oggetto creato con successo! Controlla la console.");
+
             this.reset();
         });
     </script>
