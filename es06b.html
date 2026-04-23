@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Inverti Cifre</title>
+    <style>
+        body { 
+            font-family: sans-serif; 
+            display: flex; 
+            justify-content: center; 
+            padding: 50px; 
+        }
+        .container { 
+            border: 1px solid #ccc; 
+            padding: 20px; 
+            border-radius: 8px; 
+            box-shadow: 2px 2px 10px #eee; 
+        }
+        input { 
+            padding: 8px; 
+            margin-right: 10px; 
+        }
+        button { 
+            padding: 8px 15px; 
+            cursor: pointer; 
+            background-color: #28a745; 
+            color: white; 
+            border: none; 
+            border-radius: 4px; 
+        }
+        #risultato { 
+            margin-top: 20px; 
+            font-weight: bold; 
+            color: #007bff; 
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Invertitore di Numeri</h2>
+    <input type="number" id="numeroInput" placeholder="Inserisci un numero (es. 1234)">
+    <button onclick="eseguiInversione()">Inverti!</button>
+    <div id="risultato"></div>
+</div>
+
+<script>
+    function inverti_cifre(n) {
+        let invertito = n.toString().split('').reverse().join('');
+        
+        if (n < 0) {
+            invertito = '-' + parseInt(invertito);
+        }
+        
+        return parseInt(invertito);
+    }
+
+    function eseguiInversione() {
+        const input = document.getElementById('numeroInput').value;
+        const display = document.getElementById('risultato');
+        
+        if (input === "") {
+            display.innerText = "Per favore, inserisci un numero.";
+            return;
+        }
+
+        const numeroInvertito = inverti_cifre(input);
+        display.innerText = "Risultato: " + numeroInvertito;
+    }
+</script>
+
+</body>
+</html>

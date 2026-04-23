@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calcolatrice</title>
+
+  <style>
+    * {
+      box-sizing: border-box; /* 👈 fondamentale */
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #1e1e2f, #2c2c54);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .calcolatrice {
+      background: white;
+      padding: 25px;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+      width: 320px;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 15px;
+      color: #2c2c54;
+    }
+
+    input, select {
+      width: 100%; /* 👈 non esce dal contenitore */
+      padding: 12px;
+      margin: 10px 0;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      font-size: 1rem;
+      outline: none;
+      background: #f9f9f9;
+    }
+
+    input:focus, select:focus {
+      border-color: #2c2c54;
+      background: #fff;
+      box-shadow: 0 0 6px rgba(44, 44, 84, 0.3);
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #2c2c54, #40407a);
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    #risultato {
+      margin-top: 15px;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    .errore {
+      color: red;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="calcolatrice">
+    <h2>Calcolatrice</h2>
+
+    <input type="number" id="num1" placeholder="Primo numero">
+    <input type="number" id="num2" placeholder="Secondo numero">
+
+    <select id="operazione">
+      <option value="">Operazione</option>
+      <option value="add">+</option>
+      <option value="sub">-</option>
+      <option value="mul">*</option>
+      <option value="div">/</option>
+    </select>
+
+    <button onclick="calcola()">Calcola</button>
+
+    <div id="risultato"></div>
+  </div>
+
+  <script>
+    function calcola() {
+      const n1 = parseFloat(document.getElementById("num1").value);
+      const n2 = parseFloat(document.getElementById("num2").value);
+      const op = document.getElementById("operazione").value;
+      const risultatoDiv = document.getElementById("risultato");
+
+      risultatoDiv.className = "";
+      risultatoDiv.textContent = "";
+
+      if (isNaN(n1) || isNaN(n2) || op === "") {
+        risultatoDiv.className = "errore";
+        risultatoDiv.textContent = "Errore: dati non validi";
+        return;
+      }
+
+      let risultato;
+
+      switch (op) {
+        case "add":
+          risultato = n1 + n2;
+          break;
+        case "sub":
+          risultato = n1 - n2;
+          break;
+        case "mul":
+          risultato = n1 * n2;
+          break;
+        case "div":
+          if (n2 === 0) {
+            risultatoDiv.className = "errore";
+            risultatoDiv.textContent = "Errore: divisione per zero";
+            return;
+          }
+          risultato = n1 / n2;
+          break;
+      }
+
+      risultatoDiv.textContent = "Risultato: " + risultato;
+    }
+  </script>
+
+</body>
+</html>
