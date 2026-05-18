@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Password Strength</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .box {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            width: 350px;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            box-sizing: border-box;
+            transition: 0.3s;
+        }
+
+        #info {
+            margin-top: 10px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+
+    <label>Password</label>
+    <input type="password" id="password">
+
+    <div id="info"></div>
+
+</div>
+
+<script>
+    let password = document.getElementById("password");
+    let info = document.getElementById("info");
+
+    password.addEventListener("input", () => {
+
+        let valore = password.value;
+
+        let haLunghezza = valore.length >= 8;
+        let haNumero = /\d/.test(valore);
+        let haMaiuscola = /[A-Z]/.test(valore);
+        let haMinuscola = /[a-z]/.test(valore);
+
+        if (valore.length === 0) {
+            password.style.backgroundColor = "white";
+            info.textContent = "";
+        }
+        else if (haLunghezza && haNumero && haMaiuscola && haMinuscola) {
+            password.style.backgroundColor = "#2ecc71";
+            info.textContent = "Password sicura";
+            info.style.color = "green";
+        }
+        else if (haLunghezza && (haNumero || haMaiuscola || haMinuscola)) {
+            password.style.backgroundColor = "#f1c40f";
+            info.textContent = "Password media";
+            info.style.color = "orange";
+        }
+        else {
+            password.style.backgroundColor = "#e74c3c";
+            info.textContent = "Password debole";
+            info.style.color = "red";
+        }
+
+    });
+</script>
+
+</body>
+</html>

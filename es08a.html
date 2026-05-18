@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Pulsanti Mouseover</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #f4f4f4;
+        }
+
+        .container {
+            display: flex;
+            gap: 15px;
+        }
+
+        button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            background-color: #3498db;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <button>Bottone 1</button>
+    <button>Bottone 2</button>
+    <button>Bottone 3</button>
+</div>
+
+<script>
+    let pulsanti = document.querySelectorAll("button");
+
+    pulsanti.forEach(button => {
+
+        button.addEventListener("mouseover", () => {
+            button.style.backgroundColor = "#2ecc71";
+            button.style.color = "black";
+        });
+
+        button.addEventListener("mouseout", () => {
+            button.style.backgroundColor = "#3498db";
+            button.style.color = "white";
+        });
+
+    });
+</script>
+
+</body>
+</html>

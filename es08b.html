@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Form Utente</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .form-box {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            width: 350px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .campo {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="form-box">
+
+    <h2>Dati Utente</h2>
+
+    <div class="campo">
+        <label>Nome</label>
+        <input type="text">
+    </div>
+
+    <div class="campo">
+        <label>Cognome</label>
+        <input type="text">
+    </div>
+
+    <div class="campo">
+        <label>Codice Fiscale</label>
+        <input type="text" id="codice_fiscale">
+    </div>
+
+</div>
+
+<script>
+    let codiceFiscale = document.getElementById("codice_fiscale");
+
+    codiceFiscale.addEventListener("input", () => {
+        codiceFiscale.value = codiceFiscale.value.toUpperCase();
+    });
+</script>
+
+</body>
+</html>
