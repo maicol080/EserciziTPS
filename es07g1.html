@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Info documento</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: #f4f4f4;
+        }
+
+        .box {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            width: 50%;
+        }
+
+        h2 {
+            margin-top: 0;
+            text-align: center;
+        }
+
+        p {
+            white-space: pre-line;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+    <h2>Informazioni pagina</h2>
+    <p id="info"></p>
+</div>
+
+<script>
+    function aggiornaInfo() {
+        const info = `
+	 Titolo: ${document.title}
+	 URL: ${document.URL}
+	 Stato: ${document.readyState}
+	 Charset: ${document.characterSet}
+	 Ultima modifica: ${document.lastModified}
+        `;
+
+        document.getElementById("info").textContent = info.trim();
+    }
+
+    aggiornaInfo();
+    document.addEventListener("readystatechange", aggiornaInfo);
+</script>
+
+</body>
+</html>

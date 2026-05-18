@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Contatore elementi</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 40px;
+            background: #eef2f3;
+        }
+
+        .box {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 320px;
+            margin: auto;
+        }
+
+        .numero {
+            font-size: 60px;
+            font-weight: bold;
+            color: #2980b9;
+        }
+
+        .label {
+            margin-top: 10px;
+            font-size: 14px;
+            color: #777;
+        }
+
+        p {
+            max-width: 400px;
+            margin: 15px auto;
+            padding: 12px 16px;
+            background: white;
+            border-left: 5px solid #2980b9;
+            border-radius: 8px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.05);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        p:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+    <h2>Paragrafi nella pagina</h2>
+    <div class="numero" id="contatore">0</div>
+    <div class="label">elementi &lt;p&gt; trovati</div>
+</div>
+
+<p>Primo paragrafo</p>
+<p>Secondo paragrafo</p>
+<p>Terzo paragrafo</p>
+<p>Quarto paragrafo</p>
+
+<script>
+    function aggiornaContatore() {
+        const paragrafi = document.getElementsByTagName("p");
+        document.getElementById("contatore").textContent = paragrafi.length;
+    }
+
+    aggiornaContatore();
+</script>
+
+</body>
+</html>
